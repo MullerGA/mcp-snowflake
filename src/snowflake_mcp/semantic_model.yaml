@@ -1,0 +1,45 @@
+﻿description: "Generic semantic catalog template for Snowflake MCP implementations"
+
+layers:
+  bronze: "Raw ingestion layer from external systems."
+  silver: "Standardized technical layer."
+  platinum: "Curated transformation layer."
+  gold: "Business-facing analytical layer."
+
+databases:
+  SOURCE_A:
+    theme: "Example source system A"
+    layer: [bronze, silver]
+
+  SOURCE_B:
+    theme: "Example source system B"
+    layer: [bronze, silver]
+
+  DOMAIN_ANALYTICS:
+    theme: "Reusable analytical domain data"
+    layer: [platinum, gold]
+
+  SELF_SERVICE:
+    theme: "Self-service reporting datasets"
+    layer: [gold]
+
+example_queries:
+  - name: "List databases"
+    description: "Explore visible databases"
+    query: "SHOW DATABASES"
+
+  - name: "List schemas"
+    description: "Explore schemas in a selected database"
+    query: "SHOW SCHEMAS IN DATABASE <DATABASE_NAME>"
+
+  - name: "List tables"
+    description: "Explore tables in a selected schema"
+    query: "SHOW TABLES IN SCHEMA <DATABASE_NAME>.<SCHEMA_NAME>"
+
+  - name: "Describe table"
+    description: "Inspect structure before querying"
+    query: "DESCRIBE TABLE <DATABASE_NAME>.<SCHEMA_NAME>.<TABLE_NAME>"
+
+  - name: "Read-only sample query"
+    description: "Safe analytical query pattern"
+    query: "SELECT * FROM <DATABASE_NAME>.<SCHEMA_NAME>.<TABLE_NAME> LIMIT 20"
